@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/yIEDqCz2 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>How It Works - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+        
+        /* Decorative Background */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(52, 211, 153, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+
+        /* Flow Container */
+        .flow-wrapper {
+            display: flex;
+            align-items: flex-start; /* Align top so cards stretch down */
+            justify-content: space-between;
+            z-index: 10;
+            position: relative;
+            margin-top: 20px;
+            flex: 1;
+        }
+
+        /* Connection Line behind cards */
+        .connection-line {
+            position: absolute;
+            top: 60px; /* Aligns with icon center */
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background-color: #334155;
+            z-index: 1;
+        }
+
+        /* Step Card */
+        .step-card {
+            background-color: #1E293B; /* Slate 800 */
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 24px 20px;
+            width: 210px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .step-icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #0F172A;
+            border: 2px solid #34D399; /* Emerald 400 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 0 0 8px #1E293B; /* Visual gap from line */
+        }
+        
+        .step-icon-box i {
+            font-size: 1.5rem;
+            color: #34D399;
+        }
+        
+        .step-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+        
+        .step-desc {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            line-height: 1.4;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 24px;
+            height: 24px;
+            background-color: #3B82F6; /* Blue 500 */
+            color: white;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1E293B;
+        }
+
+        /* Arrows between cards (Visual only) */
+        .arrow-spacer {
+            flex: 1;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 1.2rem;
+            margin-top: -20px; /* Adjust vertical align */
+        }
+
+        /* Bottom Infrastructure Layer */
+        .infra-layer {
+            margin-top: 30px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px dashed #334155;
+            border-radius: 12px;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+        .infra-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #64748B;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .infra-tags {
+            display: flex;
+            gap: 20px;
+        }
+        .infra-tag {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+        .infra-tag i {
+            color: #3B82F6;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="header-section">
+<h2>How It Works</h2>
+<p class="subtitle">End-to-End Carbon Infrastructure: From Soil to Settlement</p>
+</div>
+<!-- Process Flow -->
+<div class="flow-wrapper">
+<div class="connection-line"></div>
+<!-- Step 1 -->
+<div class="step-card">
+<div class="step-number">1</div>
+<div class="step-icon-box">
+<i class="fas fa-seedling"></i>
+</div>
+<h3 class="step-title">Register Assets</h3>
+<p class="step-desc">Farmers &amp; Govts digitize land via app. KYLand checks ownership &amp; eligibility.</p>
+</div>
+<!-- Arrow -->
+<div class="arrow-spacer"><i class="fas fa-chevron-right"></i></div>
+<!-- Step 2 -->
+<div class="step-card">
+<div class="step-number">2</div>
+<div class="step-icon-box">
+<i class="fas fa-satellite"></i>
+</div>
+<h3 class="step-title">Verify Data</h3>
+<p class="step-desc">Remote sensing + AI models validate carbon sequestration potential.</p>
+</div>
+<!-- Arrow -->
+<div class="arrow-spacer"><i class="fas fa-chevron-right"></i></div>
+<!-- Step 3 -->
+<div class="step-card">
+<div class="step-number">3</div>
+<div class="step-icon-box">
+<i class="fas fa-file-contract"></i>
+</div>
+<h3 class="step-title">Generate Credits</h3>
+<p class="step-desc">High-integrity credits issued based on verified carbon benchmarks.</p>
+</div>
+<!-- Arrow -->
+<div class="arrow-spacer"><i class="fas fa-chevron-right"></i></div>
+<!-- Step 4 -->
+<div class="step-card">
+<div class="step-number">4</div>
+<div class="step-icon-box">
+<i class="fas fa-store"></i>
+</div>
+<h3 class="step-title">Marketplace</h3>
+<p class="step-desc">Credits listed on BhumiCred. Corporates buy via Spot or Advance.</p>
+</div>
+<!-- Arrow -->
+<div class="arrow-spacer"><i class="fas fa-chevron-right"></i></div>
+<!-- Step 5 -->
+<div class="step-card">
+<div class="step-number">5</div>
+<div class="step-icon-box">
+<i class="fas fa-wallet"></i>
+</div>
+<h3 class="step-title">Distribute Value</h3>
+<p class="step-desc">Payments routed to farmer wallets. Compliance reports auto-generated.</p>
+</div>
+</div>
+<!-- Infrastructure Layer Note -->
+<div class="infra-layer">
+<div class="infra-title">BhumiCred Centralized Control Layer</div>
+<div class="infra-tags">
+<div class="infra-tag"><i class="fas fa-check-circle"></i> Standardized MRV</div>
+<div class="infra-tag"><i class="fas fa-shield-alt"></i> Fraud Prevention</div>
+<div class="infra-tag"><i class="fas fa-sync"></i> Real-time Monitoring</div>
+<div class="infra-tag"><i class="fas fa-university"></i> Regulatory Compliance</div>
+</div>
+</div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115eddcf0803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/r2ThekcB -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Financial Projections - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<script src="./chart.js.download"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+
+        /* Decorative Elements */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background-image: radial-gradient(rgba(52, 211, 153, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 0;
+            opacity: 0.4;
+        }
+        
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 5px;
+        }
+
+        /* Main Content Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 40px;
+            flex: 1;
+            z-index: 10;
+            height: 100%;
+            min-height: 0; /* Important for nested flex scroll handling if needed */
+        }
+
+        /* Left Side: Chart */
+        .chart-section {
+            flex: 0 0 58%;
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .chart-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        .chart-legend {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #94A3B8;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .chart-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            min-height: 0; /* Flexbox chart fix */
+        }
+        .note-text {
+            font-size: 0.75rem;
+            color: #64748B;
+            margin-top: 10px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        /* Right Side: Operational Metrics (Insights) */
+        .insights-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .metric-card {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3B82F6;
+            padding: 18px 20px;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+        }
+        .metric-card.accent-green {
+            border-left-color: #34D399;
+            border-color: rgba(52, 211, 153, 0.1);
+        }
+        .metric-card.accent-purple {
+            border-left-color: #A78BFA;
+            border-color: rgba(167, 139, 250, 0.1);
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .metric-title {
+            font-weight: 600;
+            color: #E2E8F0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .metric-icon {
+            width: 24px;
+            text-align: center;
+        }
+        .growth-badge {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #94A3B8;
+            font-weight: 500;
+        }
+        
+        .comparison-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .year-block {
+            flex: 1;
+        }
+        .year-label {
+            font-size: 0.7rem;
+            color: #64748B;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .year-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .arrow-icon {
+            color: #64748B;
+            font-size: 0.9rem;
+            margin: 0 10px;
+        }
+        
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-pattern"></div>
+<!-- Header -->
+<div class="header-section">
+<h2>Financial Projections</h2>
+<p class="subtitle">Conservative estimates based on phased regional rollout and current pilot data</p>
+</div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Left: Chart -->
+<div class="chart-section">
+<div class="chart-header">
+<div class="chart-title">Projected Revenue Growth (₹ Crore)</div>
+<div class="chart-legend">
+<div class="legend-item"><span class="dot" style="background-color: #34D399;"></span>Revenue</div>
+<div class="legend-item"><span class="dot" style="background-color: rgba(52, 211, 153, 0.2);"></span>Base</div>
+</div>
+</div>
+<div class="chart-container">
+<canvas id="revenueChart" width="620" height="379" style="display: block; box-sizing: border-box; height: 379.8px; width: 620.8px;"></canvas>
+</div>
+<div class="note-text">
+<p>*Revenue assumes ₹79/acre onboarding + 10% avg commission on credit sales.</p>
+</div>
+</div>
+<!-- Right: Insights (Operational Metrics) -->
+<div class="insights-section">
+<!-- Metric 1: Users -->
+<div class="metric-card">
+<div class="metric-header">
+<div class="metric-title">
+<i class="fas fa-users metric-icon" style="color: #60A5FA;"></i>
+<p>User Adoption</p>
+</div>
+<span class="growth-badge">12x Growth</span>
+</div>
+<div class="comparison-row">
+<div class="year-block">
+<p class="year-label">Year 1</p>
+<p class="year-value">25k</p>
+</div>
+<i class="fas fa-arrow-right arrow-icon"></i>
+<div class="year-block" style="text-align: right;">
+<p class="year-label">Year 3</p>
+<p class="year-value" style="color: #60A5FA;">300k</p>
+</div>
+</div>
+</div>
+<!-- Metric 2: Acres -->
+<div class="metric-card accent-green">
+<div class="metric-header">
+<div class="metric-title">
+<i class="fas fa-map-marked-alt metric-icon" style="color: #34D399;"></i>
+<p>Land Digitization</p>
+</div>
+<span class="growth-badge">20x Expansion</span>
+</div>
+<div class="comparison-row">
+<div class="year-block">
+<p class="year-label">Year 1</p>
+<p class="year-value">100k</p>
+</div>
+<i class="fas fa-arrow-right arrow-icon"></i>
+<div class="year-block" style="text-align: right;">
+<p class="year-label">Year 3</p>
+<p class="year-value" style="color: #34D399;">2.0M</p>
+</div>
+</div>
+</div>
+<!-- Metric 3: Credits -->
+<div class="metric-card accent-purple">
+<div class="metric-header">
+<div class="metric-title">
+<i class="fas fa-cloud metric-icon" style="color: #A78BFA;"></i>
+<p>Credits Processed (tCO2e)</p>
+</div>
+<span class="growth-badge">High Volume</span>
+</div>
+<div class="comparison-row">
+<div class="year-block">
+<p class="year-label">Year 1</p>
+<p class="year-value">80k</p>
+</div>
+<i class="fas fa-arrow-right arrow-icon"></i>
+<div class="year-block" style="text-align: right;">
+<p class="year-label">Year 3</p>
+<p class="year-value" style="color: #A78BFA;">1.5M</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        
+        const revenueChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Year 1', 'Year 2 (Est.)', 'Year 3'],
+                datasets: [{
+                    label: 'Revenue (₹ Cr)',
+                    data: [1.5, 6.2, 22.0],
+                    backgroundColor: [
+                        'rgba(52, 211, 153, 0.7)',
+                        'rgba(52, 211, 153, 0.8)',
+                        'rgba(52, 211, 153, 1.0)'
+                    ],
+                    borderColor: '#34D399',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        padding: 12,
+                        borderColor: 'rgba(52, 211, 153, 0.3)',
+                        borderWidth: 1,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return '₹ ' + context.parsed.y + ' Cr';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(148, 163, 184, 0.1)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#94A3B8',
+                            font: {
+                                family: 'Space Grotesk'
+                            },
+                            callback: function(value) {
+                                return '₹' + value + ' Cr';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#FFFFFF',
+                            font: {
+                                family: 'Space Grotesk',
+                                size: 14,
+                                weight: '600'
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    duration: 1500,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+    </script>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115f1e910803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Lime Green Core Palette */
+  --color-primary: #b0e36b;
+  /* Lime Green */
+  --color-primary-dark: #459f01;
+  /* Leaf Green (for hover/contrast) */
+  --color-primary-light: #d9f99d;
+  /* Very Light Lime */
+  --color-accent: #02689f;
+  /* Climate Blue */
+  --color-eco-background: #f7fff7;
+  /* Pale Green Tint */
+  --color-eco-foreground: #002e00;
+  /* Logo Dark Green */
+
+  --color-card: rgba(255, 255, 255, 0.8);
+  --color-card-foreground: #002e00;
+
+  --color-muted: #f7fff7;
+  --color-muted-foreground: #475569;
+
+  /* Custom Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+:root {
+  --background: #f7fff7;
+  --foreground: #002e00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #022c22;
+    --foreground: #f0fdfa;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-light;
+  }
+
+  .bg-mesh {
+    background-color: var(--color-eco-background);
+    background-image:
+      radial-gradient(at 0% 0%, rgba(69, 159, 1, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(2, 104, 159, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(176, 227, 107, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(69, 159, 1, 0.1) 0px, transparent 50%);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  @apply antialiased selection:bg-primary/30;
+}

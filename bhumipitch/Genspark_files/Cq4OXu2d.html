@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/Cq4OXu2d -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Business Model Strength - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+
+        /* Background Decorations */
+        .bg-glow {
+            position: absolute;
+            width: 800px;
+            height: 300px;
+            background-color: #3B82F6;
+            filter: blur(120px);
+            opacity: 0.08;
+            top: -100px;
+            left: 240px;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+
+        /* Pillars Container */
+        .pillars-wrapper {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex: 1;
+            z-index: 10;
+            align-items: stretch;
+            padding-bottom: 20px;
+        }
+
+        /* Individual Pillar Card */
+        .pillar-card {
+            flex: 1;
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 16px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(30, 41, 59, 0.7);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Icon Styling */
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Specific Pillar Colors */
+        .p-revenue .icon-box { background-color: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .p-scale .icon-box { background-color: rgba(59, 130, 246, 0.15); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .p-network .icon-box { background-color: rgba(139, 92, 246, 0.15); color: #A78BFA; border: 1px solid rgba(139, 92, 246, 0.3); }
+        .p-lockin .icon-box { background-color: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .p-reg .icon-box { background-color: rgba(236, 72, 153, 0.15); color: #F472B6; border: 1px solid rgba(236, 72, 153, 0.3); }
+
+        .pillar-card:hover.p-revenue { border-bottom: 4px solid #34D399; }
+        .pillar-card:hover.p-scale { border-bottom: 4px solid #60A5FA; }
+        .pillar-card:hover.p-network { border-bottom: 4px solid #A78BFA; }
+        .pillar-card:hover.p-lockin { border-bottom: 4px solid #FBBF24; }
+        .pillar-card:hover.p-reg { border-bottom: 4px solid #F472B6; }
+
+        .pillar-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #F1F5F9;
+            margin-bottom: 12px;
+            line-height: 1.2;
+            height: 2.4em; /* Fixed height for 2 lines if needed */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pillar-desc {
+            font-size: 0.9rem;
+            color: #94A3B8;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Connecting Lines (Visual Metaphor for Strength) */
+        .connector-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: rgba(148, 163, 184, 0.1);
+            z-index: 0;
+            transform: translateY(-50px); /* Adjust to align behind icons if desired, mostly decor */
+            display: none; /* Hidden for cleanliness, enabled if needed */
+        }
+        
+        /* Bottom Highlight */
+        .bottom-msg {
+            text-align: center;
+            margin-top: 10px;
+            padding: 12px 24px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            display: inline-block;
+            align-self: center;
+            z-index: 10;
+        }
+        .bottom-msg p {
+            margin: 0;
+            color: #CBD5E1;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .bottom-msg i {
+            color: #34D399;
+            margin-right: 8px;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Background Glow -->
+<div class="bg-glow"></div>
+<!-- Header -->
+<div class="header-section">
+<h2>Business Model Strength</h2>
+<p class="subtitle">Built for resilience, rapid scalability, and long-term defensibility.</p>
+</div>
+<!-- 5 Pillars -->
+<div class="pillars-wrapper">
+<!-- Pillar 1: Revenue -->
+<div class="pillar-card p-revenue">
+<div class="icon-box">
+<i class="fas fa-hand-holding-dollar"></i>
+</div>
+<div class="pillar-title">
+<p>Multiple Revenue Streams</p>
+</div>
+<div class="pillar-desc">
+<p>Diversified income from onboarding fees, transaction commissions, and SaaS subscriptions reduces dependency on volatility.</p>
+</div>
+</div>
+<!-- Pillar 2: Scalability -->
+<div class="pillar-card p-scale">
+<div class="icon-box">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="pillar-title">
+<p>High<br>Scalability</p>
+</div>
+<div class="pillar-desc">
+<p>Software-first verification (remote sensing) allows onboarding millions of acres with minimal marginal operational cost.</p>
+</div>
+</div>
+<!-- Pillar 3: Network Effects -->
+<div class="pillar-card p-network">
+<div class="icon-box">
+<i class="fas fa-project-diagram"></i>
+</div>
+<div class="pillar-title">
+<p>Network<br>Effects</p>
+</div>
+<div class="pillar-desc">
+<p>Deep supply liquidity attracts more global buyers, which in turn improves pricing power for farmers—a virtuous cycle.</p>
+</div>
+</div>
+<!-- Pillar 4: Lock-in -->
+<div class="pillar-card p-lockin">
+<div class="icon-box">
+<i class="fas fa-lock"></i>
+</div>
+<div class="pillar-title">
+<p>Platform<br>Lock-in</p>
+</div>
+<div class="pillar-desc">
+<p>Integrated wallet, historic soil data records, and multi-year credit issuance create high switching costs for users.</p>
+</div>
+</div>
+<!-- Pillar 5: Regulatory -->
+<div class="pillar-card p-reg">
+<div class="icon-box">
+<i class="fas fa-landmark"></i>
+</div>
+<div class="pillar-title">
+<p>Regulatory<br>Alignment</p>
+</div>
+<div class="pillar-desc">
+<p>Built-in compliance with government land records and upcoming carbon trading policies ensures long-term viability.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Message -->
+<div class="bottom-msg">
+<p><i class="fas fa-check-circle"></i> A robust infrastructure play designed to dominate the emerging carbon economy.</p>
+</div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115f0e660803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

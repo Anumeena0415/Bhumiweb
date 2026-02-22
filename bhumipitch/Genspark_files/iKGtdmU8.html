@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/iKGtdmU8 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Team - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+
+        /* Background Elements */
+        .bg-accent {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .accent-1 {
+            background-color: #10B981; /* Emerald */
+            top: -200px;
+            right: -100px;
+        }
+        .accent-2 {
+            background-color: #3B82F6; /* Blue */
+            bottom: -200px;
+            left: -100px;
+        }
+        
+        /* Grid Pattern */
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+
+        /* Team Container */
+        .team-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex: 1;
+            z-index: 10;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        /* Member Card */
+        .member-card {
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(30, 41, 59, 0.6);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Specific Styling per Person */
+        .card-kanhaiya {
+            border-top: 4px solid #34D399;
+        }
+        .card-kanhaiya:hover {
+            border-color: #34D399;
+            box-shadow: 0 20px 40px -10px rgba(52, 211, 153, 0.1);
+        }
+
+        .card-anuradha {
+            border-top: 4px solid #60A5FA;
+        }
+        .card-anuradha:hover {
+            border-color: #60A5FA;
+            box-shadow: 0 20px 40px -10px rgba(96, 165, 250, 0.1);
+        }
+
+        /* Avatar */
+        .avatar-container {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin-bottom: 24px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+            background-color: #1E293B;
+            overflow: hidden;
+        }
+        
+        .avatar-placeholder {
+            font-size: 4rem;
+            color: #475569;
+        }
+
+        /* Text Content */
+        .member-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #F1F5F9;
+            margin: 0 0 8px 0;
+        }
+        
+        .member-role {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0 0 24px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .role-tech { color: #34D399; }
+        .role-ops { color: #60A5FA; }
+
+        /* Expertise Badges */
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        
+        .badge {
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #CBD5E1;
+        }
+
+        /* Bio */
+        .member-bio {
+            font-size: 0.95rem;
+            color: #94A3B8;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0 10px;
+        }
+
+        /* Quote / Execution highlight */
+        .execution-highlight {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+        .highlight-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            padding: 12px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        .highlight-text {
+            color: #E2E8F0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        .highlight-icon {
+            color: #34D399;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Backgrounds -->
+<div class="bg-accent accent-1"></div>
+<div class="bg-accent accent-2"></div>
+<div class="grid-pattern"></div>
+<!-- Header -->
+<div class="header-section">
+<h2>Leadership Team</h2>
+<p class="subtitle">A blend of deep technical expertise and on-ground operational excellence.</p>
+</div>
+<!-- Team Members -->
+<div class="team-container">
+<!-- Member 1: Kanhaiya -->
+<div class="member-card card-kanhaiya">
+<div class="avatar-container">
+<!-- Using icon as placeholder for Founder image -->
+<i class="fas fa-user-tie avatar-placeholder"></i>
+</div>
+<h3 class="member-name">Kanhaiya R Meena</h3>
+<p class="member-role role-tech">Founder</p>
+<div class="badges-container">
+<span class="badge">Vision</span>
+<span class="badge">Technology</span>
+<span class="badge">Entrepreneurship</span>
+</div>
+<p class="member-bio">
+                Tech entrepreneur with deep expertise in building scalable digital platforms. Architecting BhumiCred’s remote sensing infrastructure and leading the long-term product vision.
+            </p>
+</div>
+<!-- Member 2: Anuradha -->
+<div class="member-card card-anuradha">
+<div class="avatar-container">
+<!-- Using icon as placeholder for MD image -->
+<i class="fas fa-user-shield avatar-placeholder"></i>
+</div>
+<h3 class="member-name">Anuradha Meena</h3>
+<p class="member-role role-ops">Managing Director</p>
+<div class="badges-container">
+<span class="badge">Operations</span>
+<span class="badge">Partnerships</span>
+<span class="badge">Strategy</span>
+</div>
+<p class="member-bio">
+                Operational strategist driving on-ground execution and government alliances. Focused on navigating regulatory landscapes and expanding the farmer network across states.
+            </p>
+</div>
+</div>
+<!-- Bottom Highlight -->
+<div class="execution-highlight">
+<div class="highlight-box">
+<i class="fas fa-check-circle highlight-icon"></i>
+<p class="highlight-text">Unified by a commitment to build India's largest carbon infrastructure layer.</p>
+</div>
+</div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115f2eae0803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

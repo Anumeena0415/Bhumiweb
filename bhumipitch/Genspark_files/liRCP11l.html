@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/liRCP11l -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Closing - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Background Elements - No Gradients */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+        }
+        .shape-1 {
+            width: 600px;
+            height: 600px;
+            background-color: #10B981; /* Emerald */
+            top: -200px;
+            left: -100px;
+        }
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background-color: #3B82F6; /* Blue */
+            bottom: -150px;
+            right: -50px;
+        }
+
+        /* Dot Pattern (SVG replacement for gradient pattern) */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23334155' fill-opacity='0.2' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Main Content Wrapper */
+        .content-wrapper {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Logo Area */
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 50px;
+            padding: 10px 24px;
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        .logo-icon {
+            color: #34D399;
+            font-size: 1.5rem;
+        }
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        /* Main Typography */
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0 0 24px 0;
+            color: #FFFFFF;
+            letter-spacing: -1.5px;
+        }
+        
+        .highlight {
+            color: #34D399;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Underline decoration using border instead of image */
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: rgba(52, 211, 153, 0.2);
+            z-index: -1;
+        }
+
+        .mission-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            color: #94A3B8;
+            margin: 0 0 50px 0;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* CTA Box */
+        .cta-container {
+            margin-bottom: 60px;
+        }
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #3B82F6;
+            color: #FFFFFF;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Contact Grid */
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: rgba(30, 41, 59, 0.4);
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: border-color 0.3s;
+        }
+        
+        .contact-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #34D399;
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+        
+        .contact-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748B;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        
+        .contact-value {
+            display: block;
+            font-size: 1rem;
+            color: #F1F5F9;
+            font-weight: 500;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Decorative Line */
+        .footer-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #34D399;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Backgrounds -->
+<div class="bg-pattern"></div>
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
+<div class="content-wrapper">
+<!-- Brand Pill -->
+<div class="logo-box">
+<i class="fas fa-leaf logo-icon"></i>
+<span class="logo-text">BhumiCred</span>
+</div>
+<!-- Headlines -->
+<h1>
+                Join us in building the<br>
+<span class="highlight">Carbon Economy</span> Infrastructure.
+            </h1>
+<p class="mission-text">
+                BhumiCred is unlocking environmental value from land at massive scale, empowering farmers, and enabling industries to meet their sustainability goals with integrity.
+            </p>
+<!-- CTA -->
+<div class="cta-container">
+<div class="cta-button">
+<span>Partner with us today</span>
+<i class="fas fa-arrow-right"></i>
+</div>
+</div>
+<!-- Contact Details -->
+<div class="contact-grid">
+<!-- Email -->
+<div class="contact-item">
+<div class="contact-icon-box">
+<i class="fas fa-envelope"></i>
+</div>
+<div class="contact-info">
+<span class="contact-label">Email Us</span>
+<span class="contact-value">hello@bhumicred.com</span>
+</div>
+</div>
+<!-- Website -->
+<div class="contact-item">
+<div class="contact-icon-box">
+<i class="fas fa-globe"></i>
+</div>
+<div class="contact-info">
+<span class="contact-label">Visit Website</span>
+<span class="contact-value">www.bhumicred.com</span>
+</div>
+</div>
+<!-- Phone -->
+<div class="contact-item">
+<div class="contact-icon-box">
+<i class="fas fa-phone-alt"></i>
+</div>
+<div class="contact-info">
+<span class="contact-label">Call Founder</span>
+<span class="contact-value">+91-XXXXXXXXXX</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Decoration -->
+<div class="footer-line"></div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115f3eeb0803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

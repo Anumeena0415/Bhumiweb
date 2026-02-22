@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/hyjX6S6T -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Go-To-Market Strategy - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+
+        /* Background Decorations */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+        }
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background-color: #10B981; /* Emerald */
+            top: -100px;
+            left: 100px;
+        }
+        .circle-2 {
+            width: 500px;
+            height: 500px;
+            background-color: #3B82F6; /* Blue */
+            bottom: -150px;
+            right: 0;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 50px;
+            text-align: left;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+
+        /* Timeline Container */
+        .timeline-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex: 1;
+            z-index: 10;
+            padding-top: 20px;
+        }
+
+        /* Connecting Line */
+        .timeline-line {
+            position: absolute;
+            top: 55px; /* Aligns with icon center */
+            left: 60px;
+            right: 60px;
+            height: 2px;
+            background-color: #334155;
+            z-index: 0;
+        }
+        
+        /* Progress Line (Visual indicator of active phases) */
+        .progress-line {
+            position: absolute;
+            top: 55px;
+            left: 60px;
+            width: 40%; /* Illustrative progress */
+            height: 2px;
+            background-color: #34D399;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        }
+
+        /* Step Card */
+        .step-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 190px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Step Icon Container */
+        .icon-container {
+            width: 110px;
+            height: 110px;
+            background-color: #0F172A; /* Match bg to hide line */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            border: 2px solid #334155;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover .icon-container {
+            border-color: #34D399;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.2);
+        }
+
+        /* Inner Circle */
+        .icon-inner {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #94A3B8;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover .icon-inner {
+            background-color: rgba(52, 211, 153, 0.1);
+            color: #34D399;
+        }
+
+        /* Step Number Badge */
+        .step-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            background-color: #334155;
+            color: #F8FAFC;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            border: 2px solid #0F172A;
+        }
+        
+        .step-card:hover .step-badge {
+            background-color: #34D399;
+            color: #0F172A;
+        }
+
+        /* Content */
+        .step-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #F1F5F9;
+            margin-bottom: 10px;
+            height: 44px; /* Fixed height for alignment */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #94A3B8;
+            line-height: 1.5;
+            background-color: rgba(30, 41, 59, 0.5);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            width: 100%;
+        }
+
+        /* Active State (First 2 steps) */
+        .active-step .icon-container {
+            border-color: #34D399;
+        }
+        .active-step .icon-inner {
+            background-color: rgba(52, 211, 153, 0.1);
+            color: #34D399;
+        }
+        .active-step .step-badge {
+            background-color: #34D399;
+            color: #0F172A;
+        }
+
+        /* Bottom Status Bar */
+        .status-bar {
+            margin-top: auto;
+            background-color: rgba(15, 23, 42, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .status-icon {
+            color: #60A5FA;
+            font-size: 1.2rem;
+        }
+        .status-text h4 {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #E2E8F0;
+            font-weight: 600;
+        }
+        .status-text p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #94A3B8;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-circle circle-1"></div>
+<div class="bg-circle circle-2"></div>
+<!-- Header -->
+<div class="header-section">
+<h2>Go-To-Market Strategy</h2>
+<p class="subtitle">Phased deployment plan to aggregate supply and capture demand.</p>
+</div>
+<!-- Timeline Content -->
+<div class="timeline-wrapper">
+<!-- Connecting Lines -->
+<div class="timeline-line"></div>
+<div class="progress-line"></div>
+<!-- Step 1: Regional Pilot -->
+<div class="step-card active-step">
+<div class="icon-container">
+<div class="icon-inner">
+<i class="fas fa-map-marked-alt"></i>
+</div>
+<div class="step-badge">1</div>
+</div>
+<div class="step-title">
+<p>Regional Pilot</p>
+</div>
+<div class="step-desc">
+<p>Launch in <strong>MP &amp; Rajasthan</strong> focusing on high-density agri-clusters and documented land parcels.</p>
+</div>
+</div>
+<!-- Step 2: Partnerships -->
+<div class="step-card active-step">
+<div class="icon-container">
+<div class="icon-inner">
+<i class="fas fa-handshake"></i>
+</div>
+<div class="step-badge">2</div>
+</div>
+<div class="step-title">
+<p>Strategic Alliances</p>
+</div>
+<div class="step-desc">
+<p>Partner with <strong>FPOs, Gram Panchayats</strong>, and local NGOs to build trust and aggregate smallholders.</p>
+</div>
+</div>
+<!-- Step 3: Awareness -->
+<div class="step-card">
+<div class="icon-container">
+<div class="icon-inner">
+<i class="fas fa-bullhorn"></i>
+</div>
+<div class="step-badge">3</div>
+</div>
+<div class="step-title">
+<p>Farmer Awareness</p>
+</div>
+<div class="step-desc">
+<p>Field demos, village camps, and vernacular content to educate on carbon revenue potential.</p>
+</div>
+</div>
+<!-- Step 4: Digital Onboarding -->
+<div class="step-card">
+<div class="icon-container">
+<div class="icon-inner">
+<i class="fas fa-mobile-alt"></i>
+</div>
+<div class="step-badge">4</div>
+</div>
+<div class="step-title">
+<p>Digital Onboarding</p>
+</div>
+<div class="step-desc">
+<p>Assisted <strong>KYC &amp; KYLand</strong> via app. Satellite scanning initiates baseline data collection.</p>
+</div>
+</div>
+<!-- Step 5: Institutional Outreach -->
+<div class="step-card">
+<div class="icon-container">
+<div class="icon-inner">
+<i class="fas fa-briefcase"></i>
+</div>
+<div class="step-badge">5</div>
+</div>
+<div class="step-title">
+<p>Institutional Sales</p>
+</div>
+<div class="step-desc">
+<p>Direct outreach to <strong>Corporate ESG teams</strong> and global buyers for bulk credit off-take agreements.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Status Bar -->
+<div class="status-bar">
+<div class="status-item">
+<i class="fas fa-users status-icon"></i>
+<div class="status-text">
+<h4>Community First</h4>
+<p>Trust-building via local leaders</p>
+</div>
+</div>
+<div class="status-item">
+<i class="fas fa-satellite status-icon"></i>
+<div class="status-text">
+<h4>Tech Enabled</h4>
+<p>Remote sensing for rapid scaling</p>
+</div>
+</div>
+<div class="status-item">
+<i class="fas fa-file-contract status-icon"></i>
+<div class="status-text">
+<h4>Policy Aligned</h4>
+<p>Integration with state objectives</p>
+</div>
+</div>
+</div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115f0e730803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/kmQO5DPm -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Target Customers - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+
+        /* Background Elements - Using solid colors with blur instead of gradients */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+        }
+        .orb-left {
+            width: 500px;
+            height: 500px;
+            background-color: #10B981; /* Emerald */
+            top: 100px;
+            left: -150px;
+        }
+        .orb-right {
+            width: 500px;
+            height: 500px;
+            background-color: #3B82F6; /* Blue */
+            bottom: -100px;
+            right: -150px;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+
+        /* Split Layout */
+        .split-container {
+            display: flex;
+            gap: 40px;
+            flex: 1;
+            z-index: 10;
+            position: relative;
+            align-items: stretch;
+        }
+
+        /* Center Divider/Connector */
+        .connector {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            background-color: #1E293B;
+            border: 2px solid #475569;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 8px #0F172A; /* Fake gap */
+        }
+        .connector i {
+            color: #E2E8F0;
+            font-size: 1.2rem;
+        }
+
+        /* Column Styles */
+        .column {
+            flex: 1;
+            background-color: rgba(30, 41, 59, 0.4); /* Slate 800 with opacity */
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        /* Supply Side Specifics */
+        .supply-col {
+            border-top: 4px solid #34D399;
+        }
+        .supply-col .col-header h3 {
+            color: #34D399;
+        }
+        .supply-col .col-icon {
+            background-color: rgba(52, 211, 153, 0.1);
+            color: #34D399;
+        }
+
+        /* Demand Side Specifics */
+        .demand-col {
+            border-top: 4px solid #60A5FA;
+        }
+        .demand-col .col-header h3 {
+            color: #60A5FA;
+        }
+        .demand-col .col-icon {
+            background-color: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+        }
+
+        /* Column Header */
+        .col-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .col-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .col-header div p {
+            margin: 0;
+        }
+        .col-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .col-sub {
+            font-size: 0.9rem;
+            color: #94A3B8;
+        }
+
+        /* Segments List */
+        .segments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .segment-card {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: transform 0.2s;
+        }
+        .segment-card:hover {
+            transform: translateX(5px);
+            background-color: rgba(15, 23, 42, 0.6);
+        }
+        
+        .seg-icon {
+            margin-top: 3px;
+            font-size: 1rem;
+            width: 24px;
+            text-align: center;
+        }
+        .supply-col .seg-icon { color: #34D399; }
+        .demand-col .seg-icon { color: #60A5FA; }
+
+        .seg-content h4 {
+            margin: 0 0 4px 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #E2E8F0;
+        }
+        .seg-content p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #94A3B8;
+            line-height: 1.4;
+        }
+
+        /* Bottom Tag */
+        .market-tag {
+            margin-top: auto;
+            text-align: center;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 500;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Background Orbs -->
+<div class="bg-orb orb-left"></div>
+<div class="bg-orb orb-right"></div>
+<!-- Header -->
+<div class="header-section">
+<h2>Target Customers</h2>
+<p class="subtitle">A two-sided marketplace connecting carbon generators with global demand</p>
+</div>
+<!-- Split Content -->
+<div class="split-container">
+<!-- Central Connector -->
+<div class="connector">
+<i class="fas fa-exchange-alt"></i>
+</div>
+<!-- Left: Supply Side -->
+<div class="column supply-col">
+<div class="col-header">
+<div class="col-icon">
+<i class="fas fa-leaf"></i>
+</div>
+<div>
+<h3 class="col-title">Supply Side</h3>
+<p class="col-sub">Asset Owners &amp; Generators</p>
+</div>
+</div>
+<div class="segments-list">
+<!-- Segment 1 -->
+<div class="segment-card">
+<div class="seg-icon"><i class="fas fa-tractor"></i></div>
+<div class="seg-content">
+<h4>Farmers &amp; FPOs</h4>
+<p>Smallholders and Farmer Producer Orgs seeking secondary income through agroforestry and sustainable practices.</p>
+</div>
+</div>
+<!-- Segment 2 -->
+<div class="segment-card">
+<div class="seg-icon"><i class="fas fa-university"></i></div>
+<div class="seg-content">
+<h4>Government Bodies</h4>
+<p>State depts, Municipal corps, and Panchayats managing public green assets and community forests.</p>
+</div>
+</div>
+<!-- Segment 3 -->
+<div class="segment-card">
+<div class="seg-icon"><i class="fas fa-landmark"></i></div>
+<div class="seg-content">
+<h4>Institutional Landowners</h4>
+<p>Universities, religious trusts, and defense estates with large, unmonetized land banks.</p>
+</div>
+</div>
+</div>
+<div class="market-tag">
+<i class="fas fa-arrow-up" style="color: #34D399; margin-right: 5px;"></i> High Volume, Low Cost Supply
+                </div>
+</div>
+<!-- Right: Demand Side -->
+<div class="column demand-col">
+<div class="col-header">
+<div class="col-icon">
+<i class="fas fa-briefcase"></i>
+</div>
+<div>
+<h3 class="col-title">Demand Side</h3>
+<p class="col-sub">Credit Buyers &amp; Offsetters</p>
+</div>
+</div>
+<div class="segments-list">
+<!-- Segment 1 -->
+<div class="segment-card">
+<div class="seg-icon"><i class="fas fa-building"></i></div>
+<div class="seg-content">
+<h4>Corporate Net-Zero</h4>
+<p>Tech, Banking, and FMCG companies with committed ESG targets and net-zero timelines.</p>
+</div>
+</div>
+<!-- Segment 2 -->
+<div class="segment-card">
+<div class="seg-icon"><i class="fas fa-industry"></i></div>
+<div class="seg-content">
+<h4>Hard-to-Abate Sectors</h4>
+<p>Steel, Cement, and Power industries requiring large-scale offsets for regulatory compliance.</p>
+</div>
+</div>
+<!-- Segment 3 -->
+<div class="segment-card">
+<div class="seg-icon"><i class="fas fa-globe-americas"></i></div>
+<div class="seg-content">
+<h4>Exporters (CBAM)</h4>
+<p>Companies facing carbon border taxes in EU/US markets needing verifiable green credits.</p>
+</div>
+</div>
+</div>
+<div class="market-tag">
+<i class="fas fa-check-circle" style="color: #60A5FA; margin-right: 5px;"></i> Seeking High-Integrity Verification
+                </div>
+</div>
+</div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115efe320803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/9RhbkuJx -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Revenue Model - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+        
+        /* Background Decorations */
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.1;
+        }
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background-color: #10B981; /* Emerald 500 */
+            top: -100px;
+            right: -100px;
+        }
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background-color: #3B82F6; /* Blue 500 */
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+
+        /* Main Grid */
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 24px;
+            z-index: 10;
+            flex: 1;
+        }
+
+        /* Revenue Card */
+        .revenue-card {
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .revenue-card:hover {
+            border-color: rgba(52, 211, 153, 0.4);
+            background-color: rgba(30, 41, 59, 0.6);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* Color Variants */
+        .variant-green .icon-circle {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34D399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .variant-blue .icon-circle {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #60A5FA;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .variant-purple .icon-circle {
+            background-color: rgba(139, 92, 246, 0.1);
+            color: #A78BFA;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #F8FAFC;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #94A3B8;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .price-tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #64748B;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-one-time {
+            background-color: rgba(148, 163, 184, 0.1);
+            color: #94A3B8;
+        }
+        .badge-recurring {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34D399;
+        }
+
+        /* Bottom highlight bar */
+        .bottom-bar {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: linear-gradient(90deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.5) 100%);
+            border-radius: 12px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            z-index: 10;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .highlight-text {
+            color: #CBD5E1;
+            font-size: 0.9rem;
+        }
+        .highlight-icon {
+            color: #34D399;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Backgrounds -->
+<div class="bg-blob blob-1"></div>
+<div class="bg-blob blob-2"></div>
+<!-- Header -->
+<div class="header-section">
+<h2>Revenue Model</h2>
+<p class="subtitle">Diversified monetization across the carbon value chain</p>
+</div>
+<!-- Grid Content -->
+<div class="revenue-grid">
+<!-- Card 1: Onboarding -->
+<div class="revenue-card variant-green">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-user-plus"></i>
+</div>
+<span class="badge badge-one-time">One-Time</span>
+</div>
+<div>
+<p class="card-title">Onboarding Fee</p>
+<p class="card-desc">Charged per acre for digitization, initial satellite scan, and KYC verification.</p>
+</div>
+<div class="price-tag" style="color: #34D399;">
+                ₹79 <span class="price-label">/ Acre</span>
+</div>
+</div>
+<!-- Card 2: Commission -->
+<div class="revenue-card variant-green">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-percent"></i>
+</div>
+<span class="badge badge-recurring">Recurring</span>
+</div>
+<div>
+<p class="card-title">Marketplace Commission</p>
+<p class="card-desc">Percentage fee on every carbon credit sold through the platform.</p>
+</div>
+<div class="price-tag" style="color: #34D399;">
+                10-15% <span class="price-label">on Sale Value</span>
+</div>
+</div>
+<!-- Card 3: Enterprise Sub -->
+<div class="revenue-card variant-blue">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-building"></i>
+</div>
+<span class="badge badge-recurring">Recurring</span>
+</div>
+<div>
+<p class="card-title">Enterprise SaaS</p>
+<p class="card-desc">Subscription for buyers to access API, ESG dashboards, and audit trails.</p>
+</div>
+<div class="price-tag" style="color: #60A5FA;">
+                $5k+ <span class="price-label">/ Year</span>
+</div>
+</div>
+<!-- Card 4: Withdrawal Fee -->
+<div class="revenue-card variant-green">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-money-bill-wave"></i>
+</div>
+<span class="badge badge-recurring">Transactional</span>
+</div>
+<div>
+<p class="card-title">Payout Processing</p>
+<p class="card-desc">Small fixed fee or percentage when farmers withdraw earnings to bank.</p>
+</div>
+<div class="price-tag" style="color: #34D399;">
+                1-2% <span class="price-label">per Transaction</span>
+</div>
+</div>
+<!-- Card 5: Advance Booking -->
+<div class="revenue-card variant-purple">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-clock"></i>
+</div>
+<span class="badge badge-one-time">Premium</span>
+</div>
+<div>
+<p class="card-title">Advance Booking</p>
+<p class="card-desc">Premium fee for buyers securing future vintage credits ahead of market.</p>
+</div>
+<div class="price-tag" style="color: #A78BFA;">
+                +5-10% <span class="price-label">Premium</span>
+</div>
+</div>
+<!-- Card 6: Bulk Handling -->
+<div class="revenue-card variant-blue">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-cubes"></i>
+</div>
+<span class="badge badge-recurring">Volume Based</span>
+</div>
+<div>
+<p class="card-title">Bulk Transaction Fee</p>
+<p class="card-desc">Service fee for handling large-volume institutional retirements.</p>
+</div>
+<div class="price-tag" style="color: #60A5FA;">
+                Tiered <span class="price-label">Fee Structure</span>
+</div>
+</div>
+</div>
+<!-- Bottom Scalability Bar -->
+<div class="bottom-bar">
+<div class="highlight-item">
+<i class="fas fa-chart-line highlight-icon"></i>
+<p class="highlight-text"><strong>High Scalability:</strong> Revenue grows with both acreage and carbon price.</p>
+</div>
+<div class="highlight-item">
+<i class="fas fa-sync highlight-icon"></i>
+<p class="highlight-text"><strong>Recurring Nature:</strong> Annual credit issuance creates long-term LTV.</p>
+</div>
+<div class="highlight-item">
+<i class="fas fa-layer-group highlight-icon"></i>
+<p class="highlight-text"><strong>Stackable:</strong> Multiple fees apply to the same asset lifecycle.</p>
+</div>
+</div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115eee050803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>

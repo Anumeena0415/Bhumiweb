@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/7fYZFmkr -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Competitive Advantage - BhumiCred</title>
+<link href="./tailwind.min.css" rel="stylesheet">
+<link href="./css2" rel="stylesheet">
+<link href="./all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+            color: #F8FAFC;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-sizing: border-box;
+        }
+
+        /* Decorative Background */
+        .bg-shape {
+            position: absolute;
+            background-color: #1E293B;
+            z-index: 0;
+        }
+        .shape-right {
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background-color: #111827; /* Darker slate for contrast */
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        .accent-line {
+            position: absolute;
+            top: 0;
+            right: 50%;
+            width: 2px;
+            height: 100%;
+            background-color: rgba(52, 211, 153, 0.2); /* Emerald line */
+            z-index: 1;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 30px;
+            width: 45%; /* Constrain to left side */
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 0;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94A3B8;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        /* Content Layout */
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            z-index: 10;
+            gap: 40px;
+        }
+
+        /* Left Side: Strategic Summary */
+        .left-panel {
+            flex: 0 0 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .moat-card {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 20px;
+            position: relative;
+        }
+        .moat-icon {
+            font-size: 3rem;
+            color: #34D399;
+            margin-bottom: 20px;
+        }
+        .moat-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .moat-desc {
+            color: #CBD5E1;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Right Side: Checklist */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 20px;
+        }
+
+        .checklist-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .checklist-item {
+            background-color: #1F2937; /* Gray 800 */
+            border-left: 4px solid #34D399;
+            border-radius: 0 12px 12px 0;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .checklist-item:hover {
+            transform: translateX(-5px);
+            background-color: #374151;
+        }
+
+        .item-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background-color: rgba(52, 211, 153, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        .item-icon-box i {
+            color: #34D399;
+            font-size: 1.2rem;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #F1F5F9;
+            margin-bottom: 4px;
+        }
+        
+        .item-text {
+            font-size: 0.9rem;
+            color: #94A3B8;
+            margin: 0;
+        }
+
+        .check-mark {
+            font-size: 1.5rem;
+            color: #34D399;
+            opacity: 0.5;
+            margin-left: 20px;
+        }
+
+        /* Floating Badge */
+        .floating-badge {
+            position: absolute;
+            bottom: 30px;
+            left: 60px;
+            background-color: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #60A5FA;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+    </style>
+<style id="slide-selected-style">
+  [data-slide-selected]::before
+  /* [data-slide-hover-selected]::before */ {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 0px;
+    outline: 2px solid #0f7fff !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+ /* [data-slide-hover-selected], */
+  [data-slide-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-slide-selected],
+  img[data-slide-hover-selected],
+  [data-slide-hover-selected],
+  [item-slide-click-selected],
+  [item-slide-selected] {
+    border: 2px solid #0f7fff !important;
+  }
+
+
+</style></head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-shape shape-right"></div>
+<div class="accent-line"></div>
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+<!-- Left Panel -->
+<div class="left-panel">
+<div class="header-section">
+<h2>Competitive<br>Advantage</h2>
+<p class="subtitle">Why BhumiCred succeeds where fragmented broker models fail.</p>
+</div>
+<div class="moat-card">
+<i class="fas fa-shield-alt moat-icon"></i>
+<p class="moat-title">The "Infrastructure" Moat</p>
+<p class="moat-desc">By controlling the entire lifecycle—from land digitization to credit issuance and payments—we eliminate leakage, ensure compliance, and build a defensible data network effect.</p>
+</div>
+<div class="floating-badge">
+<i class="fas fa-chart-line"></i>
+<span>Built for Developing Markets</span>
+</div>
+</div>
+<!-- Right Panel: Checklist -->
+<div class="right-panel">
+<div class="checklist-container">
+<!-- Item 1 -->
+<div class="checklist-item">
+<div class="item-icon-box">
+<i class="fas fa-network-wired"></i>
+</div>
+<div class="item-content">
+<p class="item-title">Centralized Control Model</p>
+<p class="item-text">Standardized MRV and single-platform validation prevents double-counting and ensures high-integrity credits.</p>
+</div>
+<i class="fas fa-check-circle check-mark"></i>
+</div>
+<!-- Item 2 -->
+<div class="checklist-item">
+<div class="item-icon-box">
+<i class="fas fa-users-cog"></i>
+</div>
+<div class="item-content">
+<p class="item-title">Multi-Stakeholder Ecosystem</p>
+<p class="item-text">Seamlessly connects farmers, government bodies, verifiers, and buyers in one digital loop.</p>
+</div>
+<i class="fas fa-check-circle check-mark"></i>
+</div>
+<!-- Item 3 -->
+<div class="checklist-item">
+<div class="item-icon-box">
+<i class="fas fa-layer-group"></i>
+</div>
+<div class="item-content">
+<p class="item-title">Asset Aggregation Engine</p>
+<p class="item-text">Proprietary tech bundles small plots (&lt;2 acres) to unlock unit economics impossible for competitors.</p>
+</div>
+<i class="fas fa-check-circle check-mark"></i>
+</div>
+<!-- Item 4 -->
+<div class="checklist-item">
+<div class="item-icon-box">
+<i class="fas fa-landmark"></i>
+</div>
+<div class="item-content">
+<p class="item-title">Deep Government Integration</p>
+<p class="item-text">Direct API links to state land records and public asset databases for instant verification.</p>
+</div>
+<i class="fas fa-check-circle check-mark"></i>
+</div>
+<!-- Item 5 -->
+<div class="checklist-item">
+<div class="item-icon-box">
+<i class="fas fa-wallet"></i>
+</div>
+<div class="item-content">
+<p class="item-title">Marketplace + Wallet System</p>
+<p class="item-text">Integrated financial rails ensure farmers get paid fast, building trust and retention.</p>
+</div>
+<i class="fas fa-check-circle check-mark"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9ceb115efe550803&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+<script src="./slide-inner.js.download"></script></body></html>
